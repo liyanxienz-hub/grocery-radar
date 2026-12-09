@@ -1,41 +1,68 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>My Grocery Radar</title>
+<title>My Grocery Radar | 惠灵顿超市捡漏榜</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Arial, sans-serif;
     background: #f5f6f8;
     margin: 0;
     padding: 20px;
     color: #333;
+    line-height: 1.6;
 }
 
 .container {
-    max-width: 800px;
+    max-width: 850px;
     margin: auto;
 }
 
-h1 {
+header {
     text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
 }
 
 .subtitle {
-    text-align: center;
     color: #777;
-    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.updated {
+    font-size: 13px;
+    color: #888;
+    margin-top: 10px;
+}
+
+.notice {
+    background: #eaf3ff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 25px;
+    color: #365b86;
+    font-size: 14px;
 }
 
 .store {
     background: white;
-    border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
 }
 
 .yellow {
@@ -55,96 +82,428 @@ h1 {
 }
 
 .store h2 {
-    margin-top: 0;
+    margin: 0;
+    font-size: 22px;
+}
+
+.store-name {
+    color: #777;
+    font-size: 14px;
+    margin-top: 5px;
+    margin-bottom: 18px;
+}
+
+.product {
+    padding: 15px 0;
+    border-top: 1px solid #eee;
+}
+
+.product:first-child {
+    border-top: none;
+}
+
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.product-name {
+    font-size: 16px;
+    font-weight: 600;
+    flex: 1;
+}
+
+.price {
+    color: #178a4a;
+    font-size: 21px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.reason {
+    font-size: 14px;
+    color: #666;
+    margin-top: 6px;
+}
+
+.saving {
+    display: inline-block;
+    background: #e8f7ed;
+    color: #187b40;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.badge {
+    display: inline-block;
+    background: #fff3d6;
+    color: #9a6500;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.compare {
+    font-size: 13px;
+    color: #777;
+    margin-top: 8px;
 }
 
 .empty {
-    color: #888;
-    padding: 15px 0;
+    color: #999;
+    padding: 18px 0;
+    text-align: center;
+    font-size: 14px;
 }
 
 footer {
     text-align: center;
     color: #999;
     margin-top: 30px;
-    font-size: 13px;
+    padding-bottom: 20px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .store {
+        padding: 17px;
+    }
+
+    .store h2 {
+        font-size: 19px;
+    }
+
+    .product-name {
+        font-size: 15px;
+    }
+
+    .price {
+        font-size: 19px;
+    }
 }
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-<h1>🛒 My Grocery Radar</h1>
+<header>
+    <h1>🛒 My Grocery Radar</h1>
 
-<p class="subtitle">
-惠灵顿每周超市购物推荐
-</p>
+    <div class="subtitle">
+        惠灵顿每周超市捡漏榜
+    </div>
 
-<div class="store yellow">
-<h2>🟡 黄超必买</h2>
-<p>PAK'nSAVE Kilbirnie</p>
-<div class="empty">等待商品数据...</div>
+    <div class="updated" id="updated">
+        正在读取商品数据...
+    </div>
+</header>
+
+<div class="notice">
+    💡 自动比较常去超市的商品价格，优先推荐日常必需品和真正划算的优惠。
 </div>
 
-<div class="store red">
-<h2>🔴 红超必买</h2>
-<p>Woolworths Newtown / Kilbirnie</p>
-<div class="empty">等待商品数据...</div>
-</div>
+<section class="store yellow">
+    <h2>🟡 黄超必买</h2>
+    <div class="store-name">
+        PAK'nSAVE Kilbirnie
+    </div>
 
-<div class="store green">
-<h2>🟢 绿超必买</h2>
-<p>New World Newtown</p>
-<div class="empty">等待商品数据...</div>
-</div>
+    <div id="yellow-products">
+        <div class="empty">正在加载...</div>
+    </div>
+</section>
 
-<div class="store special">
-<h2>⭐ 独家优惠</h2>
-<div class="empty">等待商品数据...</div>
-</div>
+<section class="store red">
+    <h2>🔴 红超必买</h2>
+    <div class="store-name">
+        Woolworths Newtown / Kilbirnie
+    </div>
+
+    <div id="red-products">
+        <div class="empty">正在加载...</div>
+    </div>
+</section>
+
+<section class="store green">
+    <h2>🟢 绿超必买</h2>
+    <div class="store-name">
+        New World Newtown
+    </div>
+
+    <div id="green-products">
+        <div class="empty">正在加载...</div>
+    </div>
+</section>
+
+<section class="store special">
+    <h2>⭐ 独家优惠</h2>
+    <div class="store-name">
+        暂无其他超市可比较报价的特价商品
+    </div>
+
+    <div id="exclusive-products">
+        <div class="empty">正在加载...</div>
+    </div>
+</section>
 
 <footer>
-价格仅供参考，请以超市实际售价为准。
+    <p>价格仅供参考，请以超市实际售价为准。</p>
+    <p>Made for personal grocery shopping in Wellington 🥝</p>
 </footer>
 
 </div>
+
 <script>
+
+// 商品数据分组
+const groups = {
+    yellow: [],
+    red: [],
+    green: [],
+    exclusive: []
+};
+
+// 安全显示文本，避免商品名称被当成 HTML 执行
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// 格式化价格
+function formatPrice(value) {
+    if (value === null || value === undefined || value === "") {
+        return "暂无价格";
+    }
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number) || number < 0) {
+        return "暂无价格";
+    }
+
+    return "$" + number.toFixed(2);
+}
+
+// 创建商品卡片
+function createProductCard(item) {
+
+    const name = escapeHTML(item.name || "未命名商品");
+    const price = formatPrice(item.price);
+    const reason = escapeHTML(item.reason || "");
+
+    let savingHTML = "";
+
+    if (
+        item.saving !== undefined &&
+        item.saving !== null &&
+        Number(item.saving) > 0
+    ) {
+        savingHTML = `
+            <div class="saving">
+                💰 比其他超市便宜 ${formatPrice(item.saving)}
+            </div>
+        `;
+    }
+
+    let badgeHTML = "";
+
+    if (item.essential === true) {
+        badgeHTML = `
+            <div class="badge">
+                🛒 日常必需品
+            </div>
+        `;
+    }
+
+    let compareHTML = "";
+
+    if (item.compare) {
+        compareHTML = `
+            <div class="compare">
+                ${escapeHTML(item.compare)}
+            </div>
+        `;
+    }
+
+    return `
+        <div class="product">
+
+            <div class="product-header">
+                <div class="product-name">
+                    ${name}
+                </div>
+
+                <div class="price">
+                    ${price}
+                </div>
+            </div>
+
+            <div class="reason">
+                ${reason}
+            </div>
+
+            ${savingHTML}
+
+            ${badgeHTML}
+
+            ${compareHTML}
+
+        </div>
+    `;
+}
+
+// 排序：必需品优先，其次按节省金额排序
+function sortProducts(items) {
+
+    return [...items].sort((a, b) => {
+
+        const essentialA = a.essential === true ? 1 : 0;
+        const essentialB = b.essential === true ? 1 : 0;
+
+        if (essentialA !== essentialB) {
+            return essentialB - essentialA;
+        }
+
+        const savingA = Number(a.saving) || 0;
+        const savingB = Number(b.saving) || 0;
+
+        return savingB - savingA;
+    });
+}
+
+// 显示指定超市商品
+function renderGroup(groupName, elementId) {
+
+    const container = document.getElementById(elementId);
+
+    const items = sortProducts(groups[groupName]);
+
+    if (items.length === 0) {
+        container.innerHTML = `
+            <div class="empty">
+                暂无推荐商品，等待数据更新
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = items
+        .map(createProductCard)
+        .join("");
+}
+
+// 加载商品数据
 async function loadDeals() {
+
     try {
-        const response = await fetch("./deals.json?time=" + Date.now());
+
+        const response = await fetch(
+            "./deals.json?time=" + Date.now()
+        );
 
         if (!response.ok) {
-            throw new Error("无法读取商品数据");
+            throw new Error("无法读取 deals.json");
         }
 
         const data = await response.json();
 
-        const emptyMessages = document.querySelectorAll(".empty");
+        // 清空旧数据
+        Object.keys(groups).forEach(key => {
+            groups[key] = [];
+        });
 
-        if (!data.items || data.items.length === 0) {
-            emptyMessages.forEach(element => {
-                element.textContent = "暂无商品数据，等待首次更新";
-            });
-            return;
+        // 更新时间
+        const updatedElement = document.getElementById("updated");
+
+        if (data.updated_at) {
+            updatedElement.textContent =
+                "数据更新时间：" + data.updated_at;
+        } else {
+            updatedElement.textContent =
+                "等待首次商品数据更新";
         }
 
-        emptyMessages.forEach(element => {
-            element.textContent = "商品数据已加载，等待排行榜功能";
+        // 检查商品列表
+        if (!Array.isArray(data.items)) {
+            throw new Error("商品数据格式不正确");
+        }
+
+        // 按超市分组
+        data.items.forEach(item => {
+
+            if (!item || typeof item !== "object") {
+                return;
+            }
+
+            const group = item.group;
+
+            if (Object.prototype.hasOwnProperty.call(groups, group)) {
+                groups[group].push(item);
+            }
+
         });
 
-        console.log("成功读取商品数据：", data.items.length);
+        // 显示各超市商品
+        renderGroup("yellow", "yellow-products");
+        renderGroup("red", "red-products");
+        renderGroup("green", "green-products");
+        renderGroup("exclusive", "exclusive-products");
+
+        console.log(
+            "成功加载商品数量：",
+            data.items.length
+        );
+
     } catch (error) {
-        console.error(error);
 
-        document.querySelectorAll(".empty").forEach(element => {
-            element.textContent = "数据加载失败，请稍后刷新";
+        console.error("商品加载失败：", error);
+
+        document.getElementById("updated").textContent =
+            "商品数据加载失败";
+
+        [
+            "yellow-products",
+            "red-products",
+            "green-products",
+            "exclusive-products"
+        ].forEach(id => {
+
+            document.getElementById(id).innerHTML = `
+                <div class="empty">
+                    数据加载失败，请稍后刷新
+                </div>
+            `;
+
         });
+
     }
 }
 
+// 页面打开后自动加载
 loadDeals();
+
 </script>
+
 </body>
 </html>
