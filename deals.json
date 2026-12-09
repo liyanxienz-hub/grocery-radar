@@ -1,4 +1,14 @@
 {
-  "updated_at": null,
-  "items": []
+  "updated_at": "2026-12-09 21:00（测试数据）",
+  "items": [
+    {
+      "group": "yellow",
+      "name": "Anchor Blue Milk 2L（测试商品）",
+      "price": 4.99,
+      "saving": 1.50,
+      "essential": true,
+      "reason": "测试：黄超价格最低",
+      "compare": "测试：其他超市 $6.49"
+    }
+  ]
 }
