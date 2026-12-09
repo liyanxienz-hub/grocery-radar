@@ -110,6 +110,41 @@ footer {
 </footer>
 
 </div>
+<script>
+async function loadDeals() {
+    try {
+        const response = await fetch("./deals.json?time=" + Date.now());
 
+        if (!response.ok) {
+            throw new Error("无法读取商品数据");
+        }
+
+        const data = await response.json();
+
+        const emptyMessages = document.querySelectorAll(".empty");
+
+        if (!data.items || data.items.length === 0) {
+            emptyMessages.forEach(element => {
+                element.textContent = "暂无商品数据，等待首次更新";
+            });
+            return;
+        }
+
+        emptyMessages.forEach(element => {
+            element.textContent = "商品数据已加载，等待排行榜功能";
+        });
+
+        console.log("成功读取商品数据：", data.items.length);
+    } catch (error) {
+        console.error(error);
+
+        document.querySelectorAll(".empty").forEach(element => {
+            element.textContent = "数据加载失败，请稍后刷新";
+        });
+    }
+}
+
+loadDeals();
+</script>
 </body>
 </html>
